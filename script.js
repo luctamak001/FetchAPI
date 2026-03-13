@@ -163,14 +163,14 @@ document.querySelector('#json-toggle').classList.add('open');
 //   3. Add class "open" to #error-display
 //   4. Set #error-display.textContent = err.message
 // ────────────────────────────────────────────────
-fetch('https://api.example.com/data')
-    .then(response => response.json())
-    .then(data => {
-        console.log(data);
-    })
-    .catch(error => {
-        console.error('There was an error:', error);
-    });
+// fetch('https://api.example.com/data')
+//     .then(response => response.json())
+//     .then(data => {
+//         console.log(data);
+//     })
+//     .catch(error => {
+//         console.error('There was an error:', error);
+//     });
 
 
 
@@ -220,44 +220,44 @@ btn.addEventListener('click', () => {
 //   /posts → title.slice(0, 50) + body.slice(0, 80)
 //   /todos → title + (completed ? "✓ done" : "○ pending")
 // ────────────────────────────────────────────────
-const btn = document.querySelector('#your-button-id');
-const display = document.querySelector('#display-area');
-
-btn.addEventListener('click', () => {
-    const endpoint = document.querySelector('#fetch-select').value;
-    const url = "https://jsonplaceholder.typicode.com" + endpoint;
-
-    fetch(url)
-        .then(response => {
-            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-            return response.json();
-        })
-        .then(data => {
-
-            display.innerHTML = '';
-
-            const html = data.map(item => {
-                if (endpoint === '/users') {
-                    return `<p><strong>${item.name}</strong> (${item.email})</p>`;
-                }
-                else if (endpoint === '/posts') {
-                    return `<div>
-                    <h3>${item.title.slice(0, 50)}...</h3>
-                    <p>${item.body.slice(0, 80)}...</p>
-                  </div>`;
-                }
-                else if (endpoint === '/todos') {
-                    const status = item.completed ? "✓ done" : "○ pending";
-                    return `<p>${item.title} — <em>${status}</em></p>`;
-                }
-            }).join('');
-
-            display.innerHTML = html;
-        })
-        .catch(error => {
-            display.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
-        });
-});
+// const btn = document.querySelector('#your-button-id');
+// const display = document.querySelector('#display-area');
+//
+// btn.addEventListener('click', () => {
+//     const endpoint = document.querySelector('#fetch-select').value;
+//     const url = "https://jsonplaceholder.typicode.com" + endpoint;
+//
+//     fetch(url)
+//         .then(response => {
+//             if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+//             return response.json();
+//         })
+//         .then(data => {
+//
+//             display.innerHTML = '';
+//
+//             const html = data.map(item => {
+//                 if (endpoint === '/users') {
+//                     return `<p><strong>${item.name}</strong> (${item.email})</p>`;
+//                 }
+//                 else if (endpoint === '/posts') {
+//                     return `<div>
+//                     <h3>${item.title.slice(0, 50)}...</h3>
+//                     <p>${item.body.slice(0, 80)}...</p>
+//                   </div>`;
+//                 }
+//                 else if (endpoint === '/todos') {
+//                     const status = item.completed ? "✓ done" : "○ pending";
+//                     return `<p>${item.title} — <em>${status}</em></p>`;
+//                 }
+//             }).join('');
+//
+//             display.innerHTML = html;
+//         })
+//         .catch(error => {
+//             display.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
+//         });
+// });
 
 
 
